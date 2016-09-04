@@ -11,15 +11,30 @@ There are two roles defined
 ## Claims
 TBD.
 
-## Protected album with Access Code
-It is quite a common case to share photo with you specified users only. In this case, asked all your clients to register their ID won't be a polite manner, therefore, using an access code is an ideal solution.
-
-You can change the access code to invalid the sharing.
-
 ## Performance
 TBD.
 
+## Sharing VS Data Protection
+Though sharing is the spirit of the internet, but the data protection is another key factor to sprinkle the colors of the world.
+
+For data protection, along side with the authority control, non-public photo will be stored into Azure Storage account instead of the public folder.
+
+For sharing, it allows the user to share the album only via the Access Code protection.
+
+TBD.
+
 # Album part
+## Definition
+### Public album and Non-public album
+Public album means the album can be viewed by anonymous users.
+
+Non-public album can only be viewed by its creator.
+
+### Non-public album with Access Code
+It is quite a common case to **share** photo with you specified users only. In this case, asked all your clients to register their ID won't be a polite manner, therefore, using an access code is an ideal solution.
+
+You can change the access code to invalid the sharing.
+
 ## Fetching album
 ### Scenario 1. Anonymous user without photo provide.
 The anonymous user can only fetch out the public albums.
@@ -41,7 +56,7 @@ In another word, the album's 'CreatedBy' will be used in comparison with current
 ### Scenario 2a. Signed-in user, with photo provide.
 Normally the end user case here is, assign the photo to albums. It requires to fetch out the assigned albums.
 
-In codes, this scenario filtered out the output of Scenario 2.
+From codes' perspective, this scenario filtered out the output of Scenario 2.
 
 ## Fetching specified album
 ### Scenario 1. Anonymous user access a public album without access code.
@@ -88,19 +103,74 @@ An album can only be removed by its own creator or an user with "Gallery Admin" 
 In API part, it is protected by [Authorize] attributes with relevant policies or requirements.
 
 # Photo part
+## Definition
+### Public photo and Non-public photo
+Public photo means the photo can be viewed by anonymous users.
+
+Non-public photo stands for the photo which can only be viewed by its creator.
+
+**Public photos added to non-public album won't impact it's visibility**, meaning the photos can also be viewed by the anonymous users.
+
+**Non-public photos added to public album will impact its visibility**, meaning the photo can be viewed by the anonymous user during inspecting the album detail page but the photo can also cannot be fetched in photos page.
+
+### Storage
+Public photos stored in 'uploads' folder.
+
+Non-public photos will be stored in Azure storage photos or database.
+
 ## Fetching photos
 ### Scenario 1. Anonymous user without album provide.
 Without an album provides, the anonymous user will fetch out all photos which is public.
 
+It's a most frequently used case, because the web app go directly to Photo page when it launched. The routing of the web app marked the '/photos' as the default.
 
 ### Scenario 2. Anonymous user with album provide.
+The anonymous user fetch out all photos within the specified album.
+
+If the album is a non-public album, failure throw out. And the web app leads the user to "prohibited" page. It can happen if the user input the URL directly to a specified album;
+
+If the album is a public album with access code's protection, the web app promotes the user input the access code. It can happen if the user input the URL directly t a specified album;
+
+If the album is a public album without access code's protection, the photos will be fetched out and leads the user to the album detail page.
 
 ### Scenario 3. Signed-in user without album provide.
+Without an album provides, the signed-in user will fetch out all public photos and all non-public public uploaded by himself/herself.
 
 ### Scenario 4. Signed-in user with album provide.
+The signed-in user fetch out all photos within the specified album.
 
-## Fetching specified photo - not necessary
+If the album is a non-public album and the album not owned by the current sign-in user, failure throw out. And the web app leads the user to "prohibited" page. It can happen if the user input the URL directly to a specified album;
+
+If the album is a public album with access code's protection, the web app promotes the user input the access code. It can happen if the user input the URL directly t a specified album;
+
+If the album is a public album without access code's protection or the album is a non-public album but created by the current user, the photos will be fetched out and leads the user to the album detail page.
+
+## Fetching specified photo
+For public photo, it is a URL of a static file.
+
+For non-public photo, it will check the authority of the current user instead of returning the photo directly.
+
 ## Upload a photo
+It's not allow anonymous user upload the photos directly to avoid any potential risks. The anonymous user cannot upload a photo, it will leads to a 'prohibition' page instead.
+
+The signed-in user depends on their roles, the allowed size of uploaded size will be different.
+
 ## Update photo metadata
+The anonymous user cannot change the metadata of a photo, it will leads to a 'prohibition' page instead.
+
+For sign-in user, the photo can only be deleted by its creator or an admin.
+
 ## Update photo by assigning to albums
+The anonymous user cannot upload a photo, it will leads to a 'prohibition' page instead.
+
+For sign-in user, the photo can only be deleted by its creator or an admin.
+
 ## Delete a photo 
+The anonymous user cannot delete a photo, it will leads to a 'prohibition' page instead.
+
+For sign-in user, the photo can only be deleted by its creator or an admin.
+
+
+# Version of this documentation
+1. Created by Alva Chien, 2016.9.4
+
