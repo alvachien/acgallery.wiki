@@ -9,7 +9,16 @@ There are two roles defined
 - Gallery Pro.
 
 ## Claims
-TBD.
+The claims defined within the roles as following:
+
+1. GalleryAlbumCreate. String based value, allowed value: All, OnlyOwner; 
+2. GalleryAlbumChange. String based value, allowed value: All, OnlyOwner; 
+3. GalleryAlbumDelete. String based value, allowed value: All, OnlyOwner; 
+4. GalleryNonPublicAlbumRead. String based value, allowed value: All, OnlyOwner; 
+5. GalleryPhotoUpload. String based value, allowed value: All, OnlyOwner; 
+6. GalleryPhotoDelete. String based value, allowed value: All, OnlyOwner; 
+7. GalleryPhotoChange. String based value, allowed value: All, OnlyOwner; 
+8. GalleryPhotoUploadSize. String based value, allowed format: minSize-maxSize; 
 
 ## Performance
 TBD.
