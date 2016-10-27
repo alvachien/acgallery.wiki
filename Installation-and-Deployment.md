@@ -12,11 +12,8 @@ Please ensure the IIS has been installed and configured in your server.
 
 3. Clone or download this repository;
 You need clone or download this repository and build it. 
-
 This repository was written with Visual Studio 2015 and .Net Core 1.0.
-
 The project.json defines the dependence of this project from .Net perspective. The package.json defines the NPM package used. The gulp.js defines all necessary tasks to build up the UI part. 
-
 
 4. [On Windows] Deploy the ASP.NET Core application to IIS;
 Please refer to the [ASP.NET Core Official Documentation](https://docs.asp.net/en/latest/publishing/iis.html).
