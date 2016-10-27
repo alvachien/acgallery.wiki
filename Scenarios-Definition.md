@@ -1,4 +1,4 @@
-# Common
+## User definition
 The anonymous user stands for the page views coming from unrecognized user.
 
 The signed-in user stands for the users who have logged in successfully and with relevant role assigned.
@@ -39,8 +39,8 @@ Public album means the album can be viewed by anonymous users.
 
 Non-public album can only be viewed by its creator.
 
-### Non-public album with Access Code
-It is quite a common case to **share** photo with you specified users only. In this case, asked all your clients to register their ID won't be a polite manner, therefore, using an access code is an ideal solution.
+### Public album with Access Code
+It is quite a common case to **share** photo with you specified users only. In this case, asked all your clients to register their ID won't be a polite way, therefore, using an access code as a protection turns into an better solution: album is still public but only the anonymous users can take a look upon the photos inside.
 
 You can change the access code to invalid the sharing.
 
@@ -182,4 +182,5 @@ For sign-in user, the photo can only be deleted by its creator or an admin.
 
 # Version of this documentation
 1. Created by Alva Chien, 2016.9.4
+2. Updated by Alva Chien, 2016.10.27 for correcting some terms.
 
