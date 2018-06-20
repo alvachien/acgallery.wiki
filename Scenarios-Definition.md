@@ -1,14 +1,41 @@
+# New features in Release 0.3
+## Tag conception
+The Tag concept is quite popular in modern applications now days. Since release 0.3, the Tag concept was enabled from bottom to up.
+
+1. When uploading photos, it is allow user to enter Tag;
+2. Tag Cloud page shows the amount of the count per Tag; (There is no navigation support from Tag Cloud yet);
+3. Tag can be used for searching;
+
+## Enhanced EXIF extraction
+Since release 0.3, during uploading photo, the server will extract the EXIF for the following attributes:
+1. Camera Maker;
+2. Camera Model;
+3. Lens Model;
+4. Aperture;
+5. Shutter Speed;
+6. ISO;
+
+All those attributes are stored for Photo and enabled for searching;
+
+## Searching
+A powerful Searching functionality was provided to search photos;
+The searching supports the attribute list and tag mentioned above;
+
+# General introduction
 ## User definition
-The anonymous user stands for the page views coming from unrecognized user.
+The anonymous user stands for users which not logged in yet or failed to recognize.
 
 The signed-in user stands for the users who have logged in successfully and with relevant role assigned.
 
-## Roles
+## Authority definition
+Before version 0.3, the authority definition are controlled by roles and claims.
+
+### Roles (before release 0.3)
 There are two roles defined
 - Gallery Admin.
 - Gallery Pro.
 
-## Claims
+### Claims (before release 0.3)
 The claims defined within the roles as following:
 
 1. GalleryAlbumCreate. String based value, allowed value: All, OnlyOwner; 
@@ -20,13 +47,28 @@ The claims defined within the roles as following:
 7. GalleryPhotoChange. String based value, allowed value: All, OnlyOwner; 
 8. GalleryPhotoUploadSize. String based value, allowed format: minSize-maxSize; 
 
+### Authority control
+Since release 0.3, the storage of authority control has moved to the API layer instead of the ID service.
+
+There is new introduced table storing the user detail information, including:
+1. AlbumCreate. Boolean. Indicates current user can create an album or not;
+2. AlbumChange. TinyInt value. Indicates current user can change an album or not. 1 stands for All, 2 stands for OnlyOwner, NULL stands for no authority;
+3. AlbumDelete. TinyInt value. Indicates current user can delete an album or not. 1 stands for All, 2 stands for OnlyOwner, NULL stands for no authority;
+4. PhotoUpload. Boolean. Indicates current user can upload photo(s) or not;
+5. PhotoChange. TinyInt value. Indicates current user can change a photo or not. 1 stands for All, 2 stands for OnlyOwner, NULL stands for no authority;
+6. PhotoDelete. TinyInt value. Indicates current user can change a photo or not. 1 stands for All, 2 stands for OnlyOwner, NULL stands for no authority;
+7. UploadFileMinSize, Int value. The Minimum file size (in KB) of per upload photo. NULL stands for no authority;
+8. UploadFileMaxSize, Int value. The Maximum file size (in KB) of per upload photo. NULL stands for no authority;
+9. SystemAdmin. Boolean. Indicates that current user is an administrator user. 
+
+
 ## Performance
 TBD.
 
 ## Sharing VS Data Protection
 Though sharing is the spirit of the internet, but the data protection is another key factor to sprinkle the colors of the world.
 
-For data protection, along side with the authority control, non-public photo will be stored into Azure Storage account instead of the public folder.
+For data protection, along side with the authority control, non-public photo will be stored in Azure Storage account instead of the public folder. 
 
 For sharing, it allows the user to share the album only via the Access Code protection.
 
@@ -172,7 +214,7 @@ For sign-in user, the photo can only be deleted by its creator or an admin.
 ## Update photo by assigning to albums
 The anonymous user cannot upload a photo, it will leads to a 'prohibition' page instead.
 
-For sign-in user, the photo can only be deleted by its creator or an admin.
+For sign-in user, the photo can only be changed by its creator or an admin.
 
 ## Delete a photo 
 The anonymous user cannot delete a photo, it will leads to a 'prohibition' page instead.
@@ -183,4 +225,5 @@ For sign-in user, the photo can only be deleted by its creator or an admin.
 # Version of this documentation
 1. Created by Alva Chien, 2016.9.4
 2. Updated by Alva Chien, 2016.10.27 for correcting some terms.
+3. Updated by Alva Chien, 2018.6.20 for new features in Release 0.3.
 
